@@ -1,11 +1,11 @@
 {
   "schemaVersion": 4,
-  "kstDate": "2026-11-27",
-  "refreshDate": "2026-11-26",
-  "completedAt": "2026-11-27T07:40:32.392640+09:00",
+  "kstDate": "2026-11-30",
+  "refreshDate": "2026-11-29",
+  "completedAt": "2026-11-30T07:28:15.123148+09:00",
   "marketSessions": {
-    "hk": "2026-11-26",
-    "cn": "2026-11-26"
+    "hk": "2026-11-27",
+    "cn": "2026-11-27"
   },
   "taiwanRevenueMonths": {
     "TSMC": "26/10",
@@ -54,15 +54,15 @@
     "Grand Process Tech": "26/10"
   },
   "dataHashes": {
-    "index.html": "f2c708fd2de614450698843dd259782626a667e7f0fe743f2eb26501fa13f85f",
+    "index.html": "1e60359503eaf31ac3ddb775a179f7c08a3830ab12f6f1031ab62beefce8ebde",
     "data/dashboard-data.js": "5a24d071855174333fed44852689a8f73f8b26bdb1dd858700b75d7eb216e35b",
-    "data/taiwan-collection-status.json": "00b353c651b8dd361086b24dcdf8c6bf1525b24234cc3d625486027b9407e100",
-    "data/asia-hk-constituents.json": "8e77805356ed37994b801320f39b4e5908da1e21f484ade3e620a83bbf4352bf",
+    "data/taiwan-collection-status.json": "2f904dba68728c494d6e4a8d7dc20eb051e9336fbad755bbc4d1b837b7a0dd07",
+    "data/asia-hk-constituents.json": "72ae1efb900542fb5b5817ee17edf4ba7d5320cd021baa9e0209e7dab223aa00",
     "data/asia-hk-metadata.json": "e494677ca162f179bd47566e1ae28531ebd6197f0928e45cf6078c1f01ea7f52",
-    "data/asia-hk-screening.json": "cebbc627fca1d134a25d6067299738bf893a21a59b26b03bb18b5dbe37dd935d",
+    "data/asia-hk-screening.json": "a1523a4fde79b2affca60243be65b55bf09f641504711f502dee10ad14202ef1",
     "data/asia-cn-constituents.json": "b9dba99260e86a54828c266a408de189e7c87d6fa087f5828d338ac1bf2656b7",
-    "data/asia-cn-metadata.json": "ade3d732b2d732df6118833277d0528240a784724368866ffa8aa1adca75b956",
-    "data/asia-cn-screening.json": "ad7a2e547487f8539f0c2e3900cd6cc9471de7293138e79df91d474d98b976f2"
+    "data/asia-cn-metadata.json": "aa2977e2e7af68fffd468d5e0b14a044aef3496faf8be2982c6c99fa39a6de5f",
+    "data/asia-cn-screening.json": "c8c007d48bf932689c64439624e9780cf424686218fe3dd77e1ab3c96183c1cb"
   },
   "pipelineHashes": {
     "requirements.txt": "b831164bb781ec61e703d79f0e6eb07945cf62870e333e796074d5d026285b75",
@@ -87,12 +87,11 @@
   "runId": "local-targeted-verified-refresh",
   "collection": {
     "failurePolicy": "retain-and-publish",
-    "failureCount": 4,
+    "failureCount": 3,
     "failures": {
-      "hk:0853.HK": "No current source for 0853.HK: Tencent: HTTP Error 501: ; Tencent Mirror: HTTP Error 501: ; Eastmoney Equity: Failed to perform, curl: (56) Connection closed abruptly. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.; Yahoo Finance: Incomplete/stale history: expected 2026-11-26, received 2026-08-31 (648 sessions)",
-      "hk:2172.HK": "No current source for 2172.HK: Tencent: HTTP Error 501: ; Tencent Mirror: HTTP Error 501: ; Eastmoney Equity: Failed to perform, curl: (56) Connection closed abruptly. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.; Yahoo Finance: Incomplete/stale history: expected 2026-11-26, received 2026-08-31 (645 sessions)",
-      "hk:2820.HK": "No current source for 2820.HK: Tencent: HTTP Error 501: ; Tencent Mirror: HTTP Error 501: ; Eastmoney: Failed to perform, curl: (56) Connection closed abruptly. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
-      "hk:2252.HK": "No current source for 2252.HK: Tencent: HTTP Error 501: ; Tencent Mirror: HTTP Error 501: ; Eastmoney Equity: Failed to perform, curl: (56) Connection closed abruptly. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.; Yahoo Finance: Incomplete/stale history: expected 2026-11-26, received 2026-08-31 (647 sessions)"
+      "hk:2252.HK": "No current source for 2252.HK: Tencent: HTTP Error 501: ; Tencent Mirror: HTTP Error 501: ; Eastmoney Equity: Incomplete/stale history: expected 2026-11-27, received 2026-08-31 (654 sessions); Yahoo Finance: Incomplete/stale history: expected 2026-11-27, received 2026-08-31 (647 sessions)",
+      "hk:2172.HK": "No current source for 2172.HK: Tencent: HTTP Error 501: ; Tencent Mirror: HTTP Error 501: ; Eastmoney Equity: Incomplete/stale history: expected 2026-11-27, received 2026-08-31 (652 sessions); Yahoo Finance: Incomplete/stale history: expected 2026-11-27, received 2026-08-31 (645 sessions)",
+      "hk:0853.HK": "No current source for 0853.HK: Tencent: HTTP Error 501: ; Tencent Mirror: HTTP Error 501: ; Eastmoney Equity: Incomplete/stale history: expected 2026-11-27, received 2026-08-31 (654 sessions); Yahoo Finance: Incomplete/stale history: expected 2026-11-27, received 2026-08-31 (648 sessions)"
     },
     "retry": "next-refresh-cycle"
   }
