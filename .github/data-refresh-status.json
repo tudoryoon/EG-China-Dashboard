@@ -1,11 +1,11 @@
 {
   "schemaVersion": 4,
-  "kstDate": "2026-12-02",
-  "refreshDate": "2026-12-01",
-  "completedAt": "2026-12-02T07:32:54.207196+09:00",
+  "kstDate": "2026-12-03",
+  "refreshDate": "2026-12-02",
+  "completedAt": "2026-12-03T07:33:53.879809+09:00",
   "marketSessions": {
-    "hk": "2026-12-01",
-    "cn": "2026-12-01"
+    "hk": "2026-12-02",
+    "cn": "2026-12-02"
   },
   "taiwanRevenueMonths": {
     "TSMC": "26/10",
@@ -54,15 +54,15 @@
     "Grand Process Tech": "26/10"
   },
   "dataHashes": {
-    "index.html": "5716f8f6fa85c8f94a5b4c7aafda6457a123d90b2fa4d300e38a72e1cf99d84d",
+    "index.html": "46d0e04ffd62c078f05e28926dece91037e2bcdb217d280d95a487885e9c8a3b",
     "data/dashboard-data.js": "5a24d071855174333fed44852689a8f73f8b26bdb1dd858700b75d7eb216e35b",
-    "data/taiwan-collection-status.json": "2c20f22afbfa020d6218565a4d843b8b0dd2f892b7aec616951fa516c256ef49",
-    "data/asia-hk-constituents.json": "afdff49285121b92dcc78d8dc68235bf9224406dd5fe8b5c6261b7024bb648b7",
+    "data/taiwan-collection-status.json": "6006a1584e05a6c6c3efe26eb828352e9b2e296b2a74bf645290e406b5c08c0d",
+    "data/asia-hk-constituents.json": "3b43b2b6799dc6f6844dbf7c6fc5127169e51ef04b9da5369a8e9afc1ae35883",
     "data/asia-hk-metadata.json": "e494677ca162f179bd47566e1ae28531ebd6197f0928e45cf6078c1f01ea7f52",
-    "data/asia-hk-screening.json": "8bb5bc883c0d720616b7adfeb1ee4a2b98cb3843c5c36771e80ab84ac0f7e8d2",
+    "data/asia-hk-screening.json": "792ba552e4dcf315e24eef5de95af9a94f02d806a8f17e8f51dae63a315d118f",
     "data/asia-cn-constituents.json": "b9dba99260e86a54828c266a408de189e7c87d6fa087f5828d338ac1bf2656b7",
-    "data/asia-cn-metadata.json": "cc2c0df9664a22d59b754d3b0c86d41440960599b3a01ea5539efaac70f897e2",
-    "data/asia-cn-screening.json": "2248a9d9030cc5c8fe4b459218dfd872543570971b979d7a557a3fb6b0ccab3a"
+    "data/asia-cn-metadata.json": "ff4b1139f779d5acf864a2728eba4ce2949c191dbf66923657ea860452406318",
+    "data/asia-cn-screening.json": "ecd365bc957760ca5e8b351d2ab3713d09195ebb5ec81e48ac8ee41a98bed7e4"
   },
   "pipelineHashes": {
     "requirements.txt": "b831164bb781ec61e703d79f0e6eb07945cf62870e333e796074d5d026285b75",
@@ -89,9 +89,9 @@
     "failurePolicy": "retain-and-publish",
     "failureCount": 3,
     "failures": {
-      "hk:2252.HK": "No current source for 2252.HK: Tencent: HTTP Error 501: ; Tencent Mirror: HTTP Error 501: ; Eastmoney Equity: Incomplete/stale history: expected 2026-12-01, received 2026-08-31 (654 sessions); Yahoo Finance: Incomplete/stale history: expected 2026-12-01, received 2026-08-31 (647 sessions)",
-      "hk:0853.HK": "No current source for 0853.HK: Tencent: HTTP Error 501: ; Tencent Mirror: HTTP Error 501: ; Eastmoney Equity: Failed to perform, curl: (56) Connection closed abruptly. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.; Yahoo Finance: Incomplete/stale history: expected 2026-12-01, received 2026-08-31 (648 sessions)",
-      "hk:2172.HK": "No current source for 2172.HK: Tencent: HTTP Error 501: ; Tencent Mirror: HTTP Error 501: ; Eastmoney Equity: Failed to perform, curl: (56) Connection closed abruptly. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.; Yahoo Finance: Incomplete/stale history: expected 2026-12-01, received 2026-08-31 (645 sessions)"
+      "hk:0853.HK": "No current source for 0853.HK: Tencent: HTTP Error 501: ; Tencent Mirror: HTTP Error 501: ; Eastmoney Equity: Incomplete/stale history: expected 2026-12-02, received 2026-08-31 (654 sessions); Yahoo Finance: Incomplete/stale history: expected 2026-12-02, received 2026-08-31 (648 sessions)",
+      "hk:2172.HK": "No current source for 2172.HK: Tencent: HTTP Error 501: ; Tencent Mirror: HTTP Error 501: ; Eastmoney Equity: Incomplete/stale history: expected 2026-12-02, received 2026-08-31 (652 sessions); Yahoo Finance: Incomplete/stale history: expected 2026-12-02, received 2026-08-31 (645 sessions)",
+      "hk:2252.HK": "No current source for 2252.HK: Tencent: HTTP Error 501: ; Tencent Mirror: HTTP Error 501: ; Eastmoney Equity: Incomplete/stale history: expected 2026-12-02, received 2026-08-31 (654 sessions); Yahoo Finance: Incomplete/stale history: expected 2026-12-02, received 2026-08-31 (647 sessions)"
     },
     "retry": "next-refresh-cycle"
   }
