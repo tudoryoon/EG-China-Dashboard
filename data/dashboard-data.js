@@ -1490,16 +1490,16 @@ window.dashboardCompanies = [
     "country": "Taiwan",
     "sector": "서버/ODM",
     "currency": {
-      "USD": 41.505,
-      "NTD": 1305.3196
+      "USD": 40.089,
+      "NTD": 1260.7971
     },
     "marketCap": {
       "USD": 111,
       "NTD": 3497.7
     },
-    "mom": 12.7,
-    "yoy": 45.7,
-    "month": "26/10",
+    "mom": -3.4,
+    "yoy": 49.3,
+    "month": "26/11",
     "bars": [
       500.2181,
       401.8933,
@@ -1570,7 +1570,8 @@ window.dashboardCompanies = [
       946.5125,
       921.766,
       1158.6332,
-      1305.3196
+      1305.3196,
+      1260.7971
     ],
     "yoyLine": [
       null,
@@ -1642,7 +1643,8 @@ window.dashboardCompanies = [
       54.2,
       52.0,
       38.4,
-      45.7
+      45.7,
+      49.3
     ],
     "momLine": [
       null,
@@ -1714,7 +1716,8 @@ window.dashboardCompanies = [
       15.2,
       -2.6,
       25.7,
-      12.7
+      12.7,
+      -3.4
     ],
     "yearly": {
       "labels": [
@@ -1813,7 +1816,7 @@ window.dashboardCompanies = [
             52.0,
             38.4,
             45.7,
-            null,
+            49.3,
             null
           ]
         }
