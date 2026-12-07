@@ -1828,16 +1828,16 @@ window.dashboardCompanies = [
     "country": "Taiwan",
     "sector": "서버/ODM",
     "currency": {
-      "USD": 2.543,
-      "NTD": 79.9662
+      "USD": 2.707,
+      "NTD": 85.1363
     },
     "marketCap": {
       "USD": 6,
       "NTD": 189.4
     },
-    "mom": -18.9,
-    "yoy": 46.0,
-    "month": "26/10",
+    "mom": 6.5,
+    "yoy": 63.2,
+    "month": "26/11",
     "bars": [
       null,
       31.465,
@@ -1908,7 +1908,8 @@ window.dashboardCompanies = [
       90.1903,
       83.2677,
       98.6358,
-      79.9662
+      79.9662,
+      85.1363
     ],
     "yoyLine": [
       null,
@@ -1980,7 +1981,8 @@ window.dashboardCompanies = [
       65.7,
       35.8,
       62.9,
-      46.0
+      46.0,
+      63.2
     ],
     "momLine": [
       null,
@@ -2052,7 +2054,8 @@ window.dashboardCompanies = [
       -11.8,
       -7.7,
       18.5,
-      -18.9
+      -18.9,
+      6.5
     ],
     "yearly": {
       "labels": [
@@ -2151,7 +2154,7 @@ window.dashboardCompanies = [
             35.8,
             62.9,
             46.0,
-            null,
+            63.2,
             null
           ]
         }
@@ -4179,16 +4182,16 @@ window.dashboardCompanies = [
     "country": "Taiwan",
     "sector": "메모리/스토리지",
     "currency": {
-      "USD": 0.246,
-      "NTD": 7.7501
+      "USD": 0.21,
+      "NTD": 6.6002
     },
     "marketCap": {
       "USD": 5.4,
       "NTD": 169
     },
-    "mom": -11.0,
-    "yoy": 454.6,
-    "month": "26/10",
+    "mom": -14.8,
+    "yoy": 313.5,
+    "month": "26/11",
     "bars": [
       null,
       null,
@@ -4259,7 +4262,8 @@ window.dashboardCompanies = [
       8.4948,
       8.6801,
       8.7128,
-      7.7501
+      7.7501,
+      6.6002
     ],
     "yoyLine": [
       null,
@@ -4331,7 +4335,8 @@ window.dashboardCompanies = [
       636.5,
       576.3,
       535.7,
-      454.6
+      454.6,
+      313.5
     ],
     "momLine": [
       null,
@@ -4403,7 +4408,8 @@ window.dashboardCompanies = [
       3.5,
       2.2,
       0.4,
-      -11.0
+      -11.0,
+      -14.8
     ],
     "yearly": {
       "labels": [
@@ -4502,7 +4508,7 @@ window.dashboardCompanies = [
             576.3,
             535.7,
             454.6,
-            null,
+            313.5,
             null
           ]
         }
@@ -4514,16 +4520,16 @@ window.dashboardCompanies = [
     "country": "Taiwan",
     "sector": "메모리/스토리지",
     "currency": {
-      "USD": 0.543,
-      "NTD": 17.0631
+      "USD": 0.499,
+      "NTD": 15.6875
     },
     "marketCap": {
       "USD": 4.4,
       "NTD": 138.3
     },
-    "mom": 8.5,
-    "yoy": 282.3,
-    "month": "26/10",
+    "mom": -8.1,
+    "yoy": 180.2,
+    "month": "26/11",
     "bars": [
       null,
       null,
@@ -4594,7 +4600,8 @@ window.dashboardCompanies = [
       18.3791,
       18.9253,
       15.7298,
-      17.0631
+      17.0631,
+      15.6875
     ],
     "yoyLine": [
       null,
@@ -4666,7 +4673,8 @@ window.dashboardCompanies = [
       331.3,
       279.8,
       199.9,
-      282.3
+      282.3,
+      180.2
     ],
     "momLine": [
       null,
@@ -4738,7 +4746,8 @@ window.dashboardCompanies = [
       25.4,
       3.0,
       -16.9,
-      8.5
+      8.5,
+      -8.1
     ],
     "yearly": {
       "labels": [
@@ -4837,7 +4846,7 @@ window.dashboardCompanies = [
             279.8,
             199.9,
             282.3,
-            null,
+            180.2,
             null
           ]
         }
@@ -7902,16 +7911,16 @@ window.dashboardCompanies = [
     "country": "Taiwan",
     "sector": "PCB/기판",
     "currency": {
-      "USD": 0.12,
-      "NTD": 3.7871
+      "USD": 0.128,
+      "NTD": 4.0251
     },
     "marketCap": {
       "USD": 1.6,
       "NTD": 50.2
     },
-    "mom": 17.4,
-    "yoy": 121.5,
-    "month": "26/10",
+    "mom": 6.3,
+    "yoy": 122.2,
+    "month": "26/11",
     "bars": [
       null,
       null,
@@ -7982,7 +7991,8 @@ window.dashboardCompanies = [
       2.5312,
       2.9321,
       3.2265,
-      3.7871
+      3.7871,
+      4.0251
     ],
     "yoyLine": [
       null,
@@ -8054,7 +8064,8 @@ window.dashboardCompanies = [
       69.7,
       84.0,
       84.7,
-      121.5
+      121.5,
+      122.2
     ],
     "momLine": [
       null,
@@ -8126,7 +8137,8 @@ window.dashboardCompanies = [
       10.5,
       15.8,
       10.0,
-      17.4
+      17.4,
+      6.3
     ],
     "yearly": {
       "labels": [
@@ -8225,7 +8237,7 @@ window.dashboardCompanies = [
             84.0,
             84.7,
             121.5,
-            null,
+            122.2,
             null
           ]
         }
@@ -9245,16 +9257,16 @@ window.dashboardCompanies = [
     "country": "Taiwan",
     "sector": "PCB소재/공구",
     "currency": {
-      "USD": 0.028,
-      "NTD": 0.8468
+      "USD": 0.029,
+      "NTD": 0.8656
     },
     "marketCap": {
       "USD": 2.1,
       "NTD": 64.7
     },
-    "mom": 2.1,
-    "yoy": 93.5,
-    "month": "26/10",
+    "mom": 2.2,
+    "yoy": 97.8,
+    "month": "26/11",
     "bars": [
       0.2669,
       0.257,
@@ -9325,7 +9337,8 @@ window.dashboardCompanies = [
       0.7305,
       0.7707,
       0.8297,
-      0.8468
+      0.8468,
+      0.8656
     ],
     "yoyLine": [
       null,
@@ -9397,7 +9410,8 @@ window.dashboardCompanies = [
       102.6,
       97.8,
       98.3,
-      93.5
+      93.5,
+      97.8
     ],
     "momLine": [
       null,
@@ -9469,7 +9483,8 @@ window.dashboardCompanies = [
       7.3,
       5.5,
       7.7,
-      2.1
+      2.1,
+      2.2
     ],
     "yearly": {
       "labels": [
@@ -9568,7 +9583,7 @@ window.dashboardCompanies = [
             97.8,
             98.3,
             93.5,
-            null,
+            97.8,
             null
           ]
         }
@@ -10253,16 +10268,16 @@ window.dashboardCompanies = [
     "country": "Taiwan",
     "sector": "네트워크/스위치",
     "currency": {
-      "USD": 1.421,
-      "NTD": 44.6627
+      "USD": 1.483,
+      "NTD": 46.5988
     },
     "marketCap": {
       "USD": 43.8,
       "NTD": 1380.5
     },
-    "mom": 10.6,
-    "yoy": 91.2,
-    "month": "26/10",
+    "mom": 4.3,
+    "yoy": 106.6,
+    "month": "26/11",
     "bars": [
       4.3755,
       3.6324,
@@ -10333,7 +10348,8 @@ window.dashboardCompanies = [
       39.4726,
       40.8725,
       40.3986,
-      44.6627
+      44.6627,
+      46.5988
     ],
     "yoyLine": [
       null,
@@ -10405,7 +10421,8 @@ window.dashboardCompanies = [
       71.7,
       59.4,
       66.1,
-      91.2
+      91.2,
+      106.6
     ],
     "momLine": [
       null,
@@ -10477,7 +10494,8 @@ window.dashboardCompanies = [
       -0.2,
       3.5,
       -1.2,
-      10.6
+      10.6,
+      4.3
     ],
     "yearly": {
       "labels": [
@@ -10576,7 +10594,7 @@ window.dashboardCompanies = [
             59.4,
             66.1,
             91.2,
-            null,
+            106.6,
             null
           ]
         }
@@ -10588,16 +10606,16 @@ window.dashboardCompanies = [
     "country": "Taiwan",
     "sector": "쿨링/방열",
     "currency": {
-      "USD": 0.702,
-      "NTD": 22.1028
+      "USD": 0.766,
+      "NTD": 24.1308
     },
     "marketCap": {
       "USD": 32.7,
       "NTD": 1029.5
     },
-    "mom": 5.2,
-    "yoy": 34.4,
-    "month": "26/10",
+    "mom": 9.2,
+    "yoy": 38.8,
+    "month": "26/11",
     "bars": [
       3.5518,
       2.7132,
@@ -10668,7 +10686,8 @@ window.dashboardCompanies = [
       18.5902,
       19.4811,
       21.0181,
-      22.1028
+      22.1028,
+      24.1308
     ],
     "yoyLine": [
       null,
@@ -10740,7 +10759,8 @@ window.dashboardCompanies = [
       57.4,
       54.3,
       44.9,
-      34.4
+      34.4,
+      38.8
     ],
     "momLine": [
       null,
@@ -10812,7 +10832,8 @@ window.dashboardCompanies = [
       5.5,
       4.8,
       7.9,
-      5.2
+      5.2,
+      9.2
     ],
     "yearly": {
       "labels": [
@@ -10911,7 +10932,7 @@ window.dashboardCompanies = [
             54.3,
             44.9,
             34.4,
-            null,
+            38.8,
             null
           ]
         }
@@ -11261,16 +11282,16 @@ window.dashboardCompanies = [
     "country": "Taiwan",
     "sector": "쿨링/방열",
     "currency": {
-      "USD": 0.048,
-      "NTD": 1.5161
+      "USD": 0.056,
+      "NTD": 1.7662
     },
     "marketCap": {
       "USD": 3,
       "NTD": 95.2
     },
-    "mom": -6.2,
-    "yoy": 125.2,
-    "month": "26/10",
+    "mom": 16.5,
+    "yoy": 158.9,
+    "month": "26/11",
     "bars": [
       null,
       0.1461,
@@ -11341,7 +11362,8 @@ window.dashboardCompanies = [
       0.9227,
       1.2039,
       1.6161,
-      1.5161
+      1.5161,
+      1.7662
     ],
     "yoyLine": [
       null,
@@ -11413,7 +11435,8 @@ window.dashboardCompanies = [
       57.6,
       112.8,
       153.8,
-      125.2
+      125.2,
+      158.9
     ],
     "momLine": [
       null,
@@ -11485,7 +11508,8 @@ window.dashboardCompanies = [
       27.3,
       30.5,
       34.2,
-      -6.2
+      -6.2,
+      16.5
     ],
     "yearly": {
       "labels": [
@@ -11584,7 +11608,7 @@ window.dashboardCompanies = [
             112.8,
             153.8,
             125.2,
-            null,
+            158.9,
             null
           ]
         }
@@ -11596,16 +11620,16 @@ window.dashboardCompanies = [
     "country": "Taiwan",
     "sector": "쿨링/방열",
     "currency": {
-      "USD": 0.098,
-      "NTD": 3.0733
+      "USD": 0.111,
+      "NTD": 3.4697
     },
     "marketCap": {
       "USD": 16.4,
       "NTD": 518
     },
-    "mom": 0.6,
-    "yoy": 80.7,
-    "month": "26/10",
+    "mom": 12.9,
+    "yoy": 103.9,
+    "month": "26/11",
     "bars": [
       0.6265,
       0.5561,
@@ -11676,7 +11700,8 @@ window.dashboardCompanies = [
       3.2132,
       3.2259,
       3.0542,
-      3.0733
+      3.0733,
+      3.4697
     ],
     "yoyLine": [
       null,
@@ -11748,7 +11773,8 @@ window.dashboardCompanies = [
       91.0,
       90.9,
       80.0,
-      80.7
+      80.7,
+      103.9
     ],
     "momLine": [
       null,
@@ -11820,7 +11846,8 @@ window.dashboardCompanies = [
       21.3,
       0.4,
       -5.3,
-      0.6
+      0.6,
+      12.9
     ],
     "yearly": {
       "labels": [
@@ -11919,7 +11946,7 @@ window.dashboardCompanies = [
             90.9,
             80.0,
             80.7,
-            null,
+            103.9,
             null
           ]
         }
@@ -12270,15 +12297,15 @@ window.dashboardCompanies = [
     "sector": "기구/커넥터",
     "currency": {
       "USD": 0.146,
-      "NTD": 4.5617
+      "NTD": 4.5563
     },
     "marketCap": {
       "USD": 15.6,
       "NTD": 492.2
     },
-    "mom": 2.2,
-    "yoy": 191.1,
-    "month": "26/10",
+    "mom": -0.1,
+    "yoy": 174.6,
+    "month": "26/11",
     "bars": [
       0.4519,
       0.3497,
@@ -12349,7 +12376,8 @@ window.dashboardCompanies = [
       6.4073,
       6.4662,
       4.4644,
-      4.5617
+      4.5617,
+      4.5563
     ],
     "yoyLine": [
       null,
@@ -12421,7 +12449,8 @@ window.dashboardCompanies = [
       355.5,
       344.4,
       196.2,
-      191.1
+      191.1,
+      174.6
     ],
     "momLine": [
       null,
@@ -12493,7 +12522,8 @@ window.dashboardCompanies = [
       44.2,
       0.9,
       -31.0,
-      2.2
+      2.2,
+      -0.1
     ],
     "yearly": {
       "labels": [
@@ -12592,7 +12622,7 @@ window.dashboardCompanies = [
             344.4,
             196.2,
             191.1,
-            null,
+            174.6,
             null
           ]
         }
@@ -12604,16 +12634,16 @@ window.dashboardCompanies = [
     "country": "Taiwan",
     "sector": "기구/커넥터",
     "currency": {
-      "USD": 0.052,
-      "NTD": 1.6504
+      "USD": 0.054,
+      "NTD": 1.7276
     },
     "marketCap": {
       "USD": 4,
       "NTD": 125.8
     },
-    "mom": 2.3,
-    "yoy": 26.5,
-    "month": "26/10",
+    "mom": 4.7,
+    "yoy": 16.4,
+    "month": "26/11",
     "bars": [
       0.2867,
       0.3134,
@@ -12684,7 +12714,8 @@ window.dashboardCompanies = [
       1.36,
       1.5283,
       1.6133,
-      1.6504
+      1.6504,
+      1.7276
     ],
     "yoyLine": [
       null,
@@ -12756,7 +12787,8 @@ window.dashboardCompanies = [
       17.1,
       29.1,
       32.2,
-      26.5
+      26.5,
+      16.4
     ],
     "momLine": [
       null,
@@ -12828,7 +12860,8 @@ window.dashboardCompanies = [
       12.7,
       12.4,
       5.6,
-      2.3
+      2.3,
+      4.7
     ],
     "yearly": {
       "labels": [
@@ -12927,7 +12960,7 @@ window.dashboardCompanies = [
             29.1,
             32.2,
             26.5,
-            null,
+            16.4,
             null
           ]
         }
@@ -13274,16 +13307,16 @@ window.dashboardCompanies = [
     "country": "Taiwan",
     "sector": "테스트/OSAT",
     "currency": {
-      "USD": 0.141,
-      "NTD": 4.4263
+      "USD": 0.142,
+      "NTD": 4.4702
     },
     "marketCap": {
       "USD": 11.8,
       "NTD": 372.3
     },
-    "mom": 8.7,
-    "yoy": 29.5,
-    "month": "26/10",
+    "mom": 1.0,
+    "yoy": 35.8,
+    "month": "26/11",
     "bars": [
       2.5598,
       2.405,
@@ -13354,7 +13387,8 @@ window.dashboardCompanies = [
       3.9907,
       4.0801,
       4.0715,
-      4.4263
+      4.4263,
+      4.4702
     ],
     "yoyLine": [
       null,
@@ -13426,7 +13460,8 @@ window.dashboardCompanies = [
       36.8,
       31.6,
       24.5,
-      29.5
+      29.5,
+      35.8
     ],
     "momLine": [
       null,
@@ -13498,7 +13533,8 @@ window.dashboardCompanies = [
       10.2,
       2.2,
       -0.2,
-      8.7
+      8.7,
+      1.0
     ],
     "yearly": {
       "labels": [
@@ -13597,7 +13633,7 @@ window.dashboardCompanies = [
             31.6,
             24.5,
             29.5,
-            null,
+            35.8,
             null
           ]
         }
@@ -13609,16 +13645,16 @@ window.dashboardCompanies = [
     "country": "Taiwan",
     "sector": "테스트/OSAT",
     "currency": {
-      "USD": 0.035,
-      "NTD": 1.1065
+      "USD": 0.037,
+      "NTD": 1.1748
     },
     "marketCap": {
       "USD": 11.5,
       "NTD": 361.8
     },
-    "mom": -11.5,
-    "yoy": 62.6,
-    "month": "26/10",
+    "mom": 6.2,
+    "yoy": 87.9,
+    "month": "26/11",
     "bars": [
       0.1991,
       0.1435,
@@ -13689,7 +13725,8 @@ window.dashboardCompanies = [
       1.6004,
       1.7057,
       1.2504,
-      1.1065
+      1.1065,
+      1.1748
     ],
     "yoyLine": [
       null,
@@ -13761,7 +13798,8 @@ window.dashboardCompanies = [
       155.6,
       233.4,
       87.7,
-      62.6
+      62.6,
+      87.9
     ],
     "momLine": [
       null,
@@ -13833,7 +13871,8 @@ window.dashboardCompanies = [
       9.6,
       6.6,
       -26.7,
-      -11.5
+      -11.5,
+      6.2
     ],
     "yearly": {
       "labels": [
@@ -13932,7 +13971,7 @@ window.dashboardCompanies = [
             233.4,
             87.7,
             62.6,
-            null,
+            87.9,
             null
           ]
         }
