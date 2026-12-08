@@ -2,7 +2,7 @@
   "schemaVersion": 4,
   "kstDate": "2026-12-08",
   "refreshDate": "2026-12-07",
-  "completedAt": "2026-12-08T07:33:57.561731+09:00",
+  "completedAt": "2026-12-08T11:04:42.440607+09:00",
   "marketSessions": {
     "hk": "2026-12-07",
     "cn": "2026-12-07"
@@ -54,15 +54,15 @@
     "Grand Process Tech": "26/10"
   },
   "dataHashes": {
-    "index.html": "8fa7b94b2d9f5cc531d86a20065bfb66fd9e232271b05224781824e8c3803a6e",
+    "index.html": "707d0bc12e91f39f1dcebf2211ed2394d6e41e82d39f936f2dcda720ba900595",
     "data/dashboard-data.js": "86330928999cece8c53e37507e4da15991dbbdd1c3f5150a4e86a1b3e320361a",
-    "data/taiwan-collection-status.json": "e8572ad671ac59596d4e31e508b13bb9bbd80920380d9408d6602aa5d0278f1d",
-    "data/asia-hk-constituents.json": "e3cb28e85b84997114534fb615119cb5c08fd8e8fa398f09c43571018183dbfc",
-    "data/asia-hk-metadata.json": "187881bc21753b226c278c8d9c4a1b800fc41ee842f16dbbf3b1087700d38750",
-    "data/asia-hk-screening.json": "315217a3ebc30c685b9c27c9555b57fb765a549b3c3e80bd0ebf32a864579f2f",
-    "data/asia-cn-constituents.json": "e27eff2663e5b2cd99f2830e9e81cbea43cd086c4c091d317dcf2d24f833219b",
-    "data/asia-cn-metadata.json": "dabc7e1703e246022058e88c0bcd851db3211dd6a236bd1a5828ec62c0a448bc",
-    "data/asia-cn-screening.json": "4f126c86747c729bbce3781aae690320137ae3160070a5d93d46d475321d2179"
+    "data/taiwan-collection-status.json": "e028337e39b76b2c62eddac36c07513717fbd1c903150854a2d3c0dcf22a6d20",
+    "data/asia-hk-constituents.json": "6b8271244d0f1de4cb9f790e111d4aba7b4fa2711e3156d58fe28a068246b0bc",
+    "data/asia-hk-metadata.json": "bfb2ebd5c23c6054d76064c5099e9b505d9ce80610cf5f5b0bdd65d169b318c2",
+    "data/asia-hk-screening.json": "31cc0fefb5da7a823df93278e8f0104cd2f2f0ffe55667650a33a968a4939f35",
+    "data/asia-cn-constituents.json": "7f059622faa4eb3bd676c00ff64389315a4a6c9d8da5b2016f940a8b26600b67",
+    "data/asia-cn-metadata.json": "b07c9cb593d081204e3287369fe004c7f4998ac37e6cdbd4b64f5fdc2dbea986",
+    "data/asia-cn-screening.json": "8883c78c01f2f2c93fc150a1af8a78bbfb77bb52cea0acf50f83ab64e49ae167"
   },
   "pipelineHashes": {
     "requirements.txt": "b831164bb781ec61e703d79f0e6eb07945cf62870e333e796074d5d026285b75",
@@ -77,14 +77,14 @@
     "scripts/regional_supplements.py": "5e3c80898868382d286200e23d0d6277b85d28f4ca694f4a71162c089241bb13",
     "scripts/market_price_sources.py": "0ed962c75c92bcd23cdf5cdf71c5b393044c089dcf709fcb7a925db7ce697651",
     "scripts/official_china_latest.py": "cdf05e2df6e7dd3f4f65e08548d11fdda5b1aab3f5cea3103b8b0cb385923a69",
-    "scripts/update_asia_screening.py": "708cac0ac0fdb38f1158e70cc1a03ade8a773c10e2d67077b18eaad7635887cf",
+    "scripts/update_asia_screening.py": "580de0fa8ddaaf75af038940b40b30d15bda5a10d8de60fc5c1a04f3da6b6abe",
     "scripts/update_market_rs.py": "cbce41358d78b0859332e5b8a50250a3f2682d1846f7d2296b50722c990ddd6c",
     "scripts/update_market_trend_score.py": "50e79cc9dd04aded4ac690e0d9df2c272b4276e2031dbc1d8adc46bfa868a7c3",
     "scripts/update_taiwan_revenue.py": "e9a3ba0b0f214b125f42bc8be5863a6e1290c8cf4f73fe413c293bf3b4250750",
     "scripts/validate_asia_screening.py": "b30ec9d5e41397370036c1b7381e931cc211a0ccc37c399bb9eba21dcf378f33",
     "scripts/validate_migration.py": "f17a2d49d7620a4be291fa31d8c42b07ca438f01d0e1a6298810cc894dcd1966"
   },
-  "runId": "local-targeted-verified-refresh",
+  "runId": "47965385812",
   "collection": {
     "failurePolicy": "retain-and-publish",
     "failureCount": 0,
