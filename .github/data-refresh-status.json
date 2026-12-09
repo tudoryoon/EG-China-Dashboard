@@ -1,11 +1,11 @@
 {
   "schemaVersion": 4,
-  "kstDate": "2026-12-09",
-  "refreshDate": "2026-12-08",
-  "completedAt": "2026-12-09T07:39:54.916367+09:00",
+  "kstDate": "2026-12-10",
+  "refreshDate": "2026-12-09",
+  "completedAt": "2026-12-10T07:30:45.888615+09:00",
   "marketSessions": {
-    "hk": "2026-12-08",
-    "cn": "2026-12-08"
+    "hk": "2026-12-09",
+    "cn": "2026-12-09"
   },
   "taiwanRevenueMonths": {
     "TSMC": "26/10",
@@ -31,11 +31,11 @@
     "Gold Circuit": "26/11",
     "Dynamic Electronics": "26/11",
     "Nanya PCB": "26/11",
-    "Fulltech": "26/10",
-    "Co-Tech": "26/10",
+    "Fulltech": "26/11",
+    "Co-Tech": "26/11",
     "Topoint": "26/11",
     "Aspeed": "26/11",
-    "Delta Electronics": "26/10",
+    "Delta Electronics": "26/11",
     "Accton": "26/11",
     "Asia Vital Components": "26/11",
     "Auras Technology": "26/11",
@@ -51,18 +51,18 @@
     "Landmark Opto": "26/11",
     "VPEC": "26/11",
     "Browave": "26/11",
-    "Grand Process Tech": "26/10"
+    "Grand Process Tech": "26/11"
   },
   "dataHashes": {
-    "index.html": "8babd20c54c97e4fbc3b993ea7477fe35c2adc08ff87976516d0aaa75b0cc283",
-    "data/dashboard-data.js": "4d3a2f996ea297c8bd3a768e473b88a396218ea906b5d26a58a169a5cc51213c",
-    "data/taiwan-collection-status.json": "59dc10d646cbd386d4aeeea60f6c6616f23cbd6662b6f467c3396706da690d00",
+    "index.html": "a3d0e83312654f2f1155e069e470de77241eb287ce73c9d46f6f3545721722d5",
+    "data/dashboard-data.js": "e1a83ad5d298810d513ca845e4ef586186693f36b1dc7d4f82eef96e5015bab9",
+    "data/taiwan-collection-status.json": "ce5c07bf12b817b47d7d832d3a2602092bebc07e2f040f40deb49a34c3df258f",
     "data/asia-hk-constituents.json": "6b8271244d0f1de4cb9f790e111d4aba7b4fa2711e3156d58fe28a068246b0bc",
     "data/asia-hk-metadata.json": "bfb2ebd5c23c6054d76064c5099e9b505d9ce80610cf5f5b0bdd65d169b318c2",
-    "data/asia-hk-screening.json": "2fe9b285d36a3d72395c6215e58d2cad034795d5a0be0c303463a50b4b17c068",
+    "data/asia-hk-screening.json": "95569c8b4b676914333d044db7c6597062132beda3b4f70b99fff0a58b4e89e6",
     "data/asia-cn-constituents.json": "7f059622faa4eb3bd676c00ff64389315a4a6c9d8da5b2016f940a8b26600b67",
-    "data/asia-cn-metadata.json": "b218691071709b3a1a86edd96f32c66c0112abf096f5a89fe5f269dd43d99816",
-    "data/asia-cn-screening.json": "5f89c60c18156dcb71b8362f8f1c50bd02b52489936e653ed14e7c87415d5c1b"
+    "data/asia-cn-metadata.json": "723370e2d9d692ce234f847b9ce09d92f136c2d0f2a121cbcf5bb08bf25f9176",
+    "data/asia-cn-screening.json": "84788b3601ec790cc74d87ab000ce60b65244a803ce02c740df63cfe2cf7ef82"
   },
   "pipelineHashes": {
     "requirements.txt": "b831164bb781ec61e703d79f0e6eb07945cf62870e333e796074d5d026285b75",
@@ -87,10 +87,8 @@
   "runId": "local",
   "collection": {
     "failurePolicy": "retain-and-publish",
-    "failureCount": 1,
-    "failures": {
-      "hk:6083.HK": "No current source for 6083.HK: Tencent: HTTP Error 501: ; Tencent Mirror: HTTP Error 501: ; Eastmoney Equity: Failed to perform, curl: (56) Connection closed abruptly. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.; Yahoo Finance: Incomplete/stale history: expected 2026-12-08, received 2026-12-07 (441 sessions)"
-    },
+    "failureCount": 0,
+    "failures": {},
     "retry": "next-refresh-cycle"
   }
 }
