@@ -1,14 +1,14 @@
 {
   "schemaVersion": 4,
-  "kstDate": "2026-12-10",
-  "refreshDate": "2026-12-09",
-  "completedAt": "2026-12-10T07:30:45.888615+09:00",
+  "kstDate": "2026-12-11",
+  "refreshDate": "2026-12-10",
+  "completedAt": "2026-12-11T07:32:06.309100+09:00",
   "marketSessions": {
-    "hk": "2026-12-09",
-    "cn": "2026-12-09"
+    "hk": "2026-12-10",
+    "cn": "2026-12-10"
   },
   "taiwanRevenueMonths": {
-    "TSMC": "26/10",
+    "TSMC": "26/11",
     "UMC": "26/11",
     "Win Semiconductor": "26/11",
     "Hon Hai(Foxconn)": "26/11",
@@ -54,15 +54,15 @@
     "Grand Process Tech": "26/11"
   },
   "dataHashes": {
-    "index.html": "a3d0e83312654f2f1155e069e470de77241eb287ce73c9d46f6f3545721722d5",
-    "data/dashboard-data.js": "e1a83ad5d298810d513ca845e4ef586186693f36b1dc7d4f82eef96e5015bab9",
-    "data/taiwan-collection-status.json": "ce5c07bf12b817b47d7d832d3a2602092bebc07e2f040f40deb49a34c3df258f",
+    "index.html": "efcb7d599dbae7b3f9df52a52a7027339a02d556ab0c7ca6b1197cb74e29faaa",
+    "data/dashboard-data.js": "d02c1ee9a3c694b43129d8b7b670981fe32c6871754da43f921b5cce2707b2e7",
+    "data/taiwan-collection-status.json": "77570b03d398cc211f6203e117733bce25e726746593b9b156318061489c74c0",
     "data/asia-hk-constituents.json": "6b8271244d0f1de4cb9f790e111d4aba7b4fa2711e3156d58fe28a068246b0bc",
     "data/asia-hk-metadata.json": "bfb2ebd5c23c6054d76064c5099e9b505d9ce80610cf5f5b0bdd65d169b318c2",
-    "data/asia-hk-screening.json": "95569c8b4b676914333d044db7c6597062132beda3b4f70b99fff0a58b4e89e6",
+    "data/asia-hk-screening.json": "896e53f216290e461954272a587a9e07763b13c343e9dc0edd14c211714c2dbe",
     "data/asia-cn-constituents.json": "7f059622faa4eb3bd676c00ff64389315a4a6c9d8da5b2016f940a8b26600b67",
-    "data/asia-cn-metadata.json": "723370e2d9d692ce234f847b9ce09d92f136c2d0f2a121cbcf5bb08bf25f9176",
-    "data/asia-cn-screening.json": "84788b3601ec790cc74d87ab000ce60b65244a803ce02c740df63cfe2cf7ef82"
+    "data/asia-cn-metadata.json": "cb5053bccb7b27b60e8737581a7f3abc1ebecf53d8f01c79d7deafa8d0d2f731",
+    "data/asia-cn-screening.json": "79b420b29f14dd9576ccf7d2b10998a6fd436ef86987f751875170d296da7ba4"
   },
   "pipelineHashes": {
     "requirements.txt": "b831164bb781ec61e703d79f0e6eb07945cf62870e333e796074d5d026285b75",

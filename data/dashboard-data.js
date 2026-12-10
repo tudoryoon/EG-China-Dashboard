@@ -127,16 +127,16 @@ window.dashboardCompanies = [
     "country": "Taiwan",
     "sector": "파운드리",
     "currency": {
-      "USD": 18.662,
-      "NTD": 586.8903
+      "USD": 17.868,
+      "NTD": 561.9065
     },
     "marketCap": {
       "USD": 1838.9,
       "NTD": 57958
     },
-    "mom": 14.7,
-    "yoy": 59.7,
-    "month": "26/10",
+    "mom": -4.3,
+    "yoy": 63.5,
+    "month": "26/11",
     "bars": [
       126.7492,
       106.5337,
@@ -207,7 +207,8 @@ window.dashboardCompanies = [
       467.5805,
       514.8053,
       511.8574,
-      586.8903
+      586.8903,
+      561.9065
     ],
     "yoyLine": [
       null,
@@ -279,7 +280,8 @@ window.dashboardCompanies = [
       44.7,
       53.3,
       54.6,
-      59.7
+      59.7,
+      63.5
     ],
     "momLine": [
       null,
@@ -351,7 +353,8 @@ window.dashboardCompanies = [
       5.6,
       10.1,
       -0.6,
-      14.7
+      14.7,
+      -4.3
     ],
     "yearly": {
       "labels": [
@@ -450,7 +453,7 @@ window.dashboardCompanies = [
             53.3,
             54.6,
             59.7,
-            null,
+            63.5,
             null
           ]
         }
