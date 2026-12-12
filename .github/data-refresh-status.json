@@ -1,11 +1,11 @@
 {
   "schemaVersion": 4,
-  "kstDate": "2026-12-11",
-  "refreshDate": "2026-12-10",
-  "completedAt": "2026-12-11T07:32:06.309100+09:00",
+  "kstDate": "2026-12-12",
+  "refreshDate": "2026-12-11",
+  "completedAt": "2026-12-12T14:54:53.123876+09:00",
   "marketSessions": {
-    "hk": "2026-12-10",
-    "cn": "2026-12-10"
+    "hk": "2026-12-11",
+    "cn": "2026-12-11"
   },
   "taiwanRevenueMonths": {
     "TSMC": "26/11",
@@ -54,15 +54,15 @@
     "Grand Process Tech": "26/11"
   },
   "dataHashes": {
-    "index.html": "efcb7d599dbae7b3f9df52a52a7027339a02d556ab0c7ca6b1197cb74e29faaa",
+    "index.html": "59ffba838544c9047762ece2ac9dd912475bbb1bb8cc6276a72861a4333afe01",
     "data/dashboard-data.js": "d02c1ee9a3c694b43129d8b7b670981fe32c6871754da43f921b5cce2707b2e7",
-    "data/taiwan-collection-status.json": "77570b03d398cc211f6203e117733bce25e726746593b9b156318061489c74c0",
-    "data/asia-hk-constituents.json": "6b8271244d0f1de4cb9f790e111d4aba7b4fa2711e3156d58fe28a068246b0bc",
-    "data/asia-hk-metadata.json": "bfb2ebd5c23c6054d76064c5099e9b505d9ce80610cf5f5b0bdd65d169b318c2",
-    "data/asia-hk-screening.json": "896e53f216290e461954272a587a9e07763b13c343e9dc0edd14c211714c2dbe",
-    "data/asia-cn-constituents.json": "7f059622faa4eb3bd676c00ff64389315a4a6c9d8da5b2016f940a8b26600b67",
-    "data/asia-cn-metadata.json": "cb5053bccb7b27b60e8737581a7f3abc1ebecf53d8f01c79d7deafa8d0d2f731",
-    "data/asia-cn-screening.json": "79b420b29f14dd9576ccf7d2b10998a6fd436ef86987f751875170d296da7ba4"
+    "data/taiwan-collection-status.json": "a187e3fb1f7397cd31b909d3d8bf47f97bcad7f2310a95a354ae6bda8843968a",
+    "data/asia-hk-constituents.json": "da9d194aad6d5c08d100f3d4ac78a1387cd915ca48e8a30d226f49819636a23b",
+    "data/asia-hk-metadata.json": "1aab7dfa4c9798318ecb4a36d88c9de368253c06c0253bb45baf898b7405babe",
+    "data/asia-hk-screening.json": "29cf2688d2a78c07b7b1b5143dc62b81889a7c9b34654e9e179068769f10f1d5",
+    "data/asia-cn-constituents.json": "58da8312cc6002197f26633da7cb41b058d1acc34a15d7a06e783c3a8d4a767f",
+    "data/asia-cn-metadata.json": "7d8a89b44acdb536ce9c7c714b508f5922bc4acd0aa0893f29b5571f6f4894f4",
+    "data/asia-cn-screening.json": "177c650513d363c50a2875a1829770e92fc7aa55ae166d97e0275c07720665dd"
   },
   "pipelineHashes": {
     "requirements.txt": "b831164bb781ec61e703d79f0e6eb07945cf62870e333e796074d5d026285b75",
@@ -84,11 +84,13 @@
     "scripts/validate_asia_screening.py": "b30ec9d5e41397370036c1b7381e931cc211a0ccc37c399bb9eba21dcf378f33",
     "scripts/validate_migration.py": "f17a2d49d7620a4be291fa31d8c42b07ca438f01d0e1a6298810cc894dcd1966"
   },
-  "runId": "local",
+  "runId": "48937618507",
   "collection": {
     "failurePolicy": "retain-and-publish",
-    "failureCount": 0,
-    "failures": {},
+    "failureCount": 1,
+    "failures": {
+      "cn:301611.SZ": "No current source for 301611.SZ: Tencent: temporarily paused after repeated failures; recovery probe after cooldown; Tencent Mirror: temporarily paused after repeated failures; recovery probe after cooldown; Eastmoney Equity: temporarily paused after repeated failures; recovery probe after cooldown; Yahoo Finance: Incomplete/stale history: expected 2026-12-11, received 2026-12-10 (561 sessions)"
+    },
     "retry": "next-refresh-cycle"
   }
 }
