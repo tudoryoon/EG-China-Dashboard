@@ -1,11 +1,11 @@
 {
   "schemaVersion": 4,
-  "kstDate": "2026-12-14",
-  "refreshDate": "2026-12-13",
-  "completedAt": "2026-12-14T12:50:54.565163+09:00",
+  "kstDate": "2026-12-15",
+  "refreshDate": "2026-12-14",
+  "completedAt": "2026-12-15T07:28:28.317165+09:00",
   "marketSessions": {
-    "hk": "2026-12-11",
-    "cn": "2026-12-11"
+    "hk": "2026-12-14",
+    "cn": "2026-12-14"
   },
   "taiwanRevenueMonths": {
     "TSMC": "26/11",
@@ -54,15 +54,15 @@
     "Grand Process Tech": "26/11"
   },
   "dataHashes": {
-    "index.html": "0cd7bf12b95ac8c59932c437eda564d0fcd7b9c05f9b021ebabd1cc80d0359b6",
+    "index.html": "87d4bb2d413bd70f2f2a3742baa840824d02b0e7faea632ea848eae23ccd56d2",
     "data/dashboard-data.js": "d02c1ee9a3c694b43129d8b7b670981fe32c6871754da43f921b5cce2707b2e7",
-    "data/taiwan-collection-status.json": "2fd143503679c4dfd5dd32f2312373346f95bd9226ef6e735b0dbff61f353154",
-    "data/asia-hk-constituents.json": "91d2c9aa8d9de61efbbaf6b36403b79007c4f86b54b79cd737655e7753837c76",
-    "data/asia-hk-metadata.json": "1aab7dfa4c9798318ecb4a36d88c9de368253c06c0253bb45baf898b7405babe",
-    "data/asia-hk-screening.json": "9231572415be910b76a9beb23a22b2511923f6a12fa82f8acf603990c79687fe",
-    "data/asia-cn-constituents.json": "58da8312cc6002197f26633da7cb41b058d1acc34a15d7a06e783c3a8d4a767f",
-    "data/asia-cn-metadata.json": "48c555649acab328fa84b254182f728231727068ac29640f951dafc6ce5b3e50",
-    "data/asia-cn-screening.json": "6ad38dd3a0445b13bb9068649c76d1d64e2c675994956c1d4fef0822138b0706"
+    "data/taiwan-collection-status.json": "e2b37396bc4ace56be06faf8e8f9f9326322fb37f1cc083e4c66aa01c9a54c69",
+    "data/asia-hk-constituents.json": "dba51082bd9592446505ec6819f52ca148789d91eaf13fd60c5f2a3d9f72926f",
+    "data/asia-hk-metadata.json": "924fd2a4b26ab08c2daba238e304dcfafae3cbfb6bde1e0911b70ceb138e6ab7",
+    "data/asia-hk-screening.json": "f7b8f4f7d9f8f035c70916d1f249f93a6c2b5f5c0bd92609c469dc3c0d83594f",
+    "data/asia-cn-constituents.json": "7f583309c961a681615ce05b8ffc9c45b857826a60244f12a772fde7f487213d",
+    "data/asia-cn-metadata.json": "dc6251c326e0e4434e59eb3904afbbd74b1cbbc3e5d22e4a158989a59838baf2",
+    "data/asia-cn-screening.json": "895725019ea5c195ef1886deb577bbc803d2920bee626d0db040a03dfe99c6f1"
   },
   "pipelineHashes": {
     "requirements.txt": "b831164bb781ec61e703d79f0e6eb07945cf62870e333e796074d5d026285b75",
@@ -84,12 +84,15 @@
     "scripts/validate_asia_screening.py": "b30ec9d5e41397370036c1b7381e931cc211a0ccc37c399bb9eba21dcf378f33",
     "scripts/validate_migration.py": "f17a2d49d7620a4be291fa31d8c42b07ca438f01d0e1a6298810cc894dcd1966"
   },
-  "runId": "49206891321",
+  "runId": "49407298508",
   "collection": {
     "failurePolicy": "retain-and-publish",
-    "failureCount": 1,
+    "failureCount": 4,
     "failures": {
-      "cn:301611.SZ": "No current source for 301611.SZ: Tencent: temporarily paused after repeated failures; recovery probe after cooldown; Tencent Mirror: HTTP Error 501: ; Eastmoney Equity: Failed to perform, curl: (56) Connection closed abruptly. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.; Yahoo Finance: Incomplete/stale history: expected 2026-12-11, received 2026-12-10 (561 sessions)"
+      "hk:3033.HK": "No current source for 3033.HK: Tencent: temporarily paused after repeated failures; recovery probe after cooldown; Tencent Mirror: temporarily paused after repeated failures; recovery probe after cooldown; Eastmoney: Failed to perform, curl: (56) Connection closed abruptly. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+      "hk:3109.HK": "No current source for 3109.HK: Tencent: temporarily paused after repeated failures; recovery probe after cooldown; Tencent Mirror: temporarily paused after repeated failures; recovery probe after cooldown; Eastmoney: Failed to perform, curl: (56) Connection closed abruptly. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+      "hk:2820.HK": "No current source for 2820.HK: Tencent: temporarily paused after repeated failures; recovery probe after cooldown; Tencent Mirror: temporarily paused after repeated failures; recovery probe after cooldown; Eastmoney: Failed to perform, curl: (56) Connection closed abruptly. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+      "cn:301611.SZ": "No current source for 301611.SZ: Tencent: temporarily paused after repeated failures; recovery probe after cooldown; Tencent Mirror: temporarily paused after repeated failures; recovery probe after cooldown; Eastmoney Equity: temporarily paused after repeated failures; recovery probe after cooldown; Yahoo Finance: Incomplete/stale history: expected 2026-12-14, received 2026-12-10 (561 sessions)"
     },
     "retry": "next-refresh-cycle"
   }
