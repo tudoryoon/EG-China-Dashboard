@@ -2,7 +2,7 @@
   "schemaVersion": 4,
   "kstDate": "2026-12-15",
   "refreshDate": "2026-12-14",
-  "completedAt": "2026-12-15T07:28:28.317165+09:00",
+  "completedAt": "2026-12-15T07:43:31.158063+09:00",
   "marketSessions": {
     "hk": "2026-12-14",
     "cn": "2026-12-14"
@@ -54,12 +54,12 @@
     "Grand Process Tech": "26/11"
   },
   "dataHashes": {
-    "index.html": "87d4bb2d413bd70f2f2a3742baa840824d02b0e7faea632ea848eae23ccd56d2",
+    "index.html": "cee6678c75f62f84c0d41114e5aa5be9b509a2973910378630789690d327eeb1",
     "data/dashboard-data.js": "d02c1ee9a3c694b43129d8b7b670981fe32c6871754da43f921b5cce2707b2e7",
     "data/taiwan-collection-status.json": "e2b37396bc4ace56be06faf8e8f9f9326322fb37f1cc083e4c66aa01c9a54c69",
-    "data/asia-hk-constituents.json": "dba51082bd9592446505ec6819f52ca148789d91eaf13fd60c5f2a3d9f72926f",
+    "data/asia-hk-constituents.json": "d3f6fb603df6ee961c7b5b20dae60fdcbfd60187acabf7185da3338d3031cbc1",
     "data/asia-hk-metadata.json": "924fd2a4b26ab08c2daba238e304dcfafae3cbfb6bde1e0911b70ceb138e6ab7",
-    "data/asia-hk-screening.json": "f7b8f4f7d9f8f035c70916d1f249f93a6c2b5f5c0bd92609c469dc3c0d83594f",
+    "data/asia-hk-screening.json": "9f4ca61b7d9c00912128c8d360967214806dd42314d40a314f7a11542d53a0e7",
     "data/asia-cn-constituents.json": "7f583309c961a681615ce05b8ffc9c45b857826a60244f12a772fde7f487213d",
     "data/asia-cn-metadata.json": "dc6251c326e0e4434e59eb3904afbbd74b1cbbc3e5d22e4a158989a59838baf2",
     "data/asia-cn-screening.json": "895725019ea5c195ef1886deb577bbc803d2920bee626d0db040a03dfe99c6f1"
@@ -84,14 +84,11 @@
     "scripts/validate_asia_screening.py": "b30ec9d5e41397370036c1b7381e931cc211a0ccc37c399bb9eba21dcf378f33",
     "scripts/validate_migration.py": "f17a2d49d7620a4be291fa31d8c42b07ca438f01d0e1a6298810cc894dcd1966"
   },
-  "runId": "49407298508",
+  "runId": "local-20261215-hkex-repair",
   "collection": {
     "failurePolicy": "retain-and-publish",
-    "failureCount": 4,
+    "failureCount": 1,
     "failures": {
-      "hk:3033.HK": "No current source for 3033.HK: Tencent: temporarily paused after repeated failures; recovery probe after cooldown; Tencent Mirror: temporarily paused after repeated failures; recovery probe after cooldown; Eastmoney: Failed to perform, curl: (56) Connection closed abruptly. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
-      "hk:3109.HK": "No current source for 3109.HK: Tencent: temporarily paused after repeated failures; recovery probe after cooldown; Tencent Mirror: temporarily paused after repeated failures; recovery probe after cooldown; Eastmoney: Failed to perform, curl: (56) Connection closed abruptly. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
-      "hk:2820.HK": "No current source for 2820.HK: Tencent: temporarily paused after repeated failures; recovery probe after cooldown; Tencent Mirror: temporarily paused after repeated failures; recovery probe after cooldown; Eastmoney: Failed to perform, curl: (56) Connection closed abruptly. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
       "cn:301611.SZ": "No current source for 301611.SZ: Tencent: temporarily paused after repeated failures; recovery probe after cooldown; Tencent Mirror: temporarily paused after repeated failures; recovery probe after cooldown; Eastmoney Equity: temporarily paused after repeated failures; recovery probe after cooldown; Yahoo Finance: Incomplete/stale history: expected 2026-12-14, received 2026-12-10 (561 sessions)"
     },
     "retry": "next-refresh-cycle"
