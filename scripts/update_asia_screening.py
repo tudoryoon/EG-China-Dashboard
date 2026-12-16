@@ -32,6 +32,7 @@ from market_price_sources import (
     tencent_history,
 )
 from official_china_latest import SUPPORTED as OFFICIAL_CHINA_FALLBACKS, latest_from_cache
+from official_hk_etf import HKEXDaily, HK_ETFS
 from refresh_all_data import expected_session
 import validated_price_cache as price_cache
 from regional_failure_retention import require_collection_coverage, retain_failed_securities
@@ -440,7 +441,7 @@ def completed_session(symbol):
     return expected_session("XHKG" if symbol.endswith(".HK") or symbol == "^HSI" else "XSHG", datetime.now(timezone.utc))
 
 
-def etf_chart(symbol):
+def etf_chart(symbol, hkex=None):
     expected = completed_session(symbol)
     providers = [
         ("Tencent", lambda: tencent_history(symbol, expected, get)),
@@ -449,6 +450,8 @@ def etf_chart(symbol):
     ]
     if symbol in OFFICIAL_CHINA_FALLBACKS:
         providers.append(("Official exchange", lambda: latest_from_cache(symbol, expected, CACHE / (symbol + ".json"), get)))
+    if symbol in HK_ETFS and hkex is not None:
+        providers.append(("HKEX", lambda: hkex.history(symbol, expected, CACHE / (symbol + ".json"))))
     payload = current_source(symbol, expected, providers)
     write_json(CACHE / (symbol + ".json"), payload)
     return payload
@@ -574,6 +577,7 @@ def run(region, full=False, recalculate=False):
     frames, errors, price_sources = {}, {}, {}
     info_path = ROOT / "data" / f"asia-{region}-metadata.json"
     infos = json.loads(info_path.read_text(encoding="utf8")) if info_path.exists() else {}
+    hkex = HKEXDaily(previous.get("rs", {}), get) if region == "hk" else None
 
     def fetch(member):
         symbol = member["ticker"]
@@ -587,6 +591,8 @@ def run(region, full=False, recalculate=False):
             data = verified
         elif member["assetType"] == "Equity":
             data = equity_chart(symbol, latest.date().isoformat(), full)
+        elif symbol in HK_ETFS:
+            data = etf_chart(symbol, hkex)
         else:
             data = chart(symbol, full)
         if member["assetType"] == "Equity":
@@ -596,7 +602,7 @@ def run(region, full=False, recalculate=False):
             if not data["records"]:
                 raise ValueError(f"No traded equity history: {symbol}")
         if symbol in ETFS and ("rawClose" not in data["records"][-1] or data["records"][-1]["date"] < latest.date().isoformat()):
-            data = etf_chart(symbol)
+            data = etf_chart(symbol, hkex)
         if symbol in INDEXES and data["records"][-1]["date"] < latest.date().isoformat():
             data = index_chart(symbol)
         if symbol in ETFS | INDEXES and data["records"][-1]["date"] < latest.date().isoformat():
@@ -629,7 +635,8 @@ def run(region, full=False, recalculate=False):
         # Retry retained securities before a transient provider outage can
         # exhaust its circuit later in a large universe. Membership is unchanged.
         failed = previous.get("meta", {}).get("missing", {})
-        fetch_order = sorted(members, key=lambda member: member["ticker"] not in failed)
+        fetch_order = sorted(members, key=lambda member: (member["ticker"] not in failed,
+                                                          member["ticker"] not in HK_ETFS))
         futures = {pool.submit(fetch, m): m["ticker"] for m in fetch_order}
         for i, future in enumerate(as_completed(futures), 1):
             symbol = futures[future]
