@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from regional_failure_retention import retain_failed_securities, require_collection_coverage
+from regional_failure_retention import preserve_published_trend, retain_failed_securities, require_collection_coverage
 
 
 OLD_DATE = "2026-09-11"
@@ -60,6 +60,61 @@ def fresh_snapshot(errors=None):
 def members(*symbols):
     return [{"ticker": symbol, "name": "Current " + symbol, "groups": ["HSCI"],
              "watchlist": True, "assetType": "Equity"} for symbol in symbols]
+
+
+class PublishedTrendTests(unittest.TestCase):
+    def setUp(self):
+        self.old = previous_snapshot("GOOD.HK")
+        self.new = fresh_snapshot({})
+        self.new["rs"]["histories"]["GOOD.HK"]["price"] = [19, 20, 40]
+        self.h = self.new["trend"]["histories"]["all"]["GOOD.HK"]
+        self.h.update(price=[20, 40], score=[None, 9], rank=[None, 1])
+        self.row = self.new["trend"]["rows"]["all"][0]
+        self.old_h = self.old["trend"]["histories"]["all"]["GOOD.HK"]
+
+    def test_standard_transition_keeps_dated_zero_score_rank_and_changes(self):
+        self.old_h.update(score=[7, 0], rank=[3, 5])
+        original = deepcopy(self.old)
+        preserve_published_trend(self.new, self.old)
+        self.assertEqual(self.h["score"], [0, 9])
+        self.assertEqual(self.h["rank"], [5, 1])
+        self.assertEqual((self.row["scoreChange"], self.row["rankChange"]), (9, 4))
+        self.assertEqual(self.old, original)
+        repaired = deepcopy(self.new)
+        preserve_published_trend(self.new, self.old)
+        self.assertEqual(self.new, repaired)
+
+    def test_do_not_restore_missing_session_repriced_history_or_bad_source(self):
+        for key, value in [("price", None), ("price", 21), ("rank", 0), ("score", 11),
+                           ("score", None), ("score", float("nan"))]:
+            with self.subTest(key=key, value=value):
+                old = deepcopy(self.old)
+                old["trend"]["histories"]["all"]["GOOD.HK"][key][-1] = value
+                preserve_published_trend(self.new, old)
+                self.assertIsNone(self.h["score"][0])
+        self.new["rs"]["histories"]["GOOD.HK"]["price"][1] = 20.001
+        preserve_published_trend(self.new, self.old)
+        self.assertIsNone(self.h["score"][0])
+        self.new["rs"]["histories"]["GOOD.HK"]["price"][1] = None
+        self.h["price"][0] = None
+        preserve_published_trend(self.new, self.old)
+        self.assertEqual(self.h["score"], [None, 9])
+
+    def test_never_overwrite_a_recalculated_value_or_fill_the_current_session(self):
+        self.h.update(score=[6, None], rank=[4, None])
+        same_day = deepcopy(self.new)
+        same_day["trend"]["histories"]["all"]["GOOD.HK"].update(score=[7, 8], rank=[3, 2])
+        preserve_published_trend(self.new, same_day)
+        self.assertEqual(self.h["score"], [6, None])
+        self.assertEqual(self.h["rank"], [4, None])
+
+    def test_bad_archive_does_not_block_new_publication(self):
+        for key, value in [("historyDates", [OLD_DATE, OLD_DATE]), ("histories", None)]:
+            with self.subTest(key=key):
+                old = deepcopy(self.old)
+                old["trend"][key] = value
+                preserve_published_trend(self.new, old)
+                self.assertEqual(self.h["score"], [None, 9])
 
 
 class RegionalFailureRetentionTests(unittest.TestCase):

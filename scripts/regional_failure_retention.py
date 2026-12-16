@@ -23,6 +23,67 @@ def _finite(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
+def preserve_published_trend(output, previous):
+    """Keep dated scores lost to rolling-window warm-up or the end of provisional scoring."""
+    trend = output["trend"]
+    prior = previous.get("trend", {})
+    old_rs = previous.get("rs", {})
+    if not isinstance(prior, dict) or not isinstance(old_rs, dict):
+        return
+    old_dates = prior.get("historyDates", [])
+    old_price_dates = old_rs.get("historyDates", [])
+    prior_histories = prior.get("histories")
+    prior_prices = old_rs.get("histories")
+    dates = trend["historyDates"]
+    for axis in (old_dates, old_price_dates):
+        if (not isinstance(axis, list) or not axis or not all(isinstance(d, str) for d in axis)
+                or axis != sorted(set(axis))):
+            return
+    if (not isinstance(prior_histories, dict) or not isinstance(prior_histories.get("all"), dict)
+            or not isinstance(prior_prices, dict)
+            or old_dates[-1] != prior.get("updatedAt") or old_dates[-1] != old_price_dates[-1]
+            or len(dates) < 2 or old_dates[-1] > dates[-1]):
+        return
+    # Use the higher precision RS chart close as well as the trend chart price.
+    # Never carry a value to another date or fill a missing trading session.
+    old_pos = {day: i for i, day in enumerate(old_dates)}
+    old_price_pos = {day: i for i, day in enumerate(old_price_dates)}
+    price_pos = {day: i for i, day in enumerate(output["rs"]["historyDates"])}
+    overlap = [(j, old_pos[day], price_pos[day], old_price_pos[day])
+               for j, day in enumerate(dates[:-1])
+               if day in old_pos and day in old_price_pos and day in price_pos]
+    for row in trend["rows"]["all"]:
+        ticker = row["ticker"]
+        if row.get("dataStatus") == "stale":
+            continue
+        history = trend["histories"]["all"][ticker]
+        old = prior_histories["all"].get(ticker)
+        if not isinstance(prior_prices.get(ticker), dict):
+            continue
+        old_prices = prior_prices[ticker].get("price")
+        prices = output["rs"]["histories"][ticker]["price"]
+        if (not isinstance(old_prices, list) or len(old_prices) != len(old_price_pos)
+                or not isinstance(old, dict)
+                or any(not isinstance(old.get(k), list) or len(old[k]) != len(old_dates)
+                       for k in ("score", "rank", "price"))):
+            continue
+        for j, i, new_idx, old_idx in overlap:
+            if history["score"][j] is not None or history["rank"][j] is not None:
+                continue
+            score, rank = old["score"][i], old["rank"][i]
+            if not (_finite(score) and 0 <= score <= 10 and int(score) == score
+                    and _finite(rank) and rank >= 1 and int(rank) == rank
+                    and _finite(prices[new_idx]) and prices[new_idx] > 0
+                    and prices[new_idx] == old_prices[old_idx]
+                    and history["price"][j] == old["price"][i] == round(prices[new_idx], 2)):
+                continue
+            history["score"][j], history["rank"][j] = score, rank
+            if (j == len(dates) - 2 and row["asOfDate"] == dates[-1]
+                    and row["score"] is not None and row["rank"] is not None):
+                row["scoreChange"] = int(row["score"] - score)
+                row["rankChange"] = int(rank - row["rank"])
+
+
 def _align_history(history, previous_dates, next_dates, required, as_of):
     if not isinstance(history, dict) or not required.issubset(history):
         raise ValueError("Incomplete previous history")

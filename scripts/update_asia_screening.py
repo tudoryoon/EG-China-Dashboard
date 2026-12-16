@@ -35,7 +35,7 @@ from official_china_latest import SUPPORTED as OFFICIAL_CHINA_FALLBACKS, latest_
 from official_hk_etf import HKEXDaily, HK_ETFS
 from refresh_all_data import expected_session
 import validated_price_cache as price_cache
-from regional_failure_retention import require_collection_coverage, retain_failed_securities
+from regional_failure_retention import preserve_published_trend, require_collection_coverage, retain_failed_securities
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / ".asia-screening-cache"
@@ -700,6 +700,7 @@ def run(region, full=False, recalculate=False):
     output = {"meta": {**meta, "sources": sources, "requested": len(members), "covered": len(rows), "missing": errors, "fxLocalPerUsd": fx, "benchmarkNote": benchmark_note, "watchlist": WATCH[region]}, "rs": rs_payload, "trend": trend_payload}
     output["meta"]["benchmarkSource"] = benchmark.get("priceSource") or {"provider": "Yahoo Finance" if region == "hk" else "Eastmoney", "url": benchmark.get("source")}
     assert len(trows) == len(rows), "Trend and RS coverage differ"
+    preserve_published_trend(output, previous)
     retain_failed_securities(output, previous, members)
     assert len(output["trend"]["rows"]["all"]) == len(output["rs"]["rows"]), "Retained trend and RS coverage differ"
     write_json(path, output)
