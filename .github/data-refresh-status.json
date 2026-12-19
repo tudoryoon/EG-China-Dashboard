@@ -2,7 +2,7 @@
   "schemaVersion": 4,
   "kstDate": "2026-12-20",
   "refreshDate": "2026-12-19",
-  "completedAt": "2026-12-20T02:03:34.110489+09:00",
+  "completedAt": "2026-12-20T02:10:27.202260+09:00",
   "marketSessions": {
     "hk": "2026-12-18",
     "cn": "2026-12-18"
@@ -54,15 +54,15 @@
     "Grand Process Tech": "26/11"
   },
   "dataHashes": {
-    "index.html": "1e18492de006622c833818eae51976f06d6d954aa66fcbe65229660fa43ffa17",
-    "data/dashboard-data.js": "3118ed2ec1884c5043c8e5922d8a8b332d3a04ada918ddac6fc4e5a32df6597e",
-    "data/taiwan-collection-status.json": "90d04947a1fde212eb4b3090d067ca26c6bfc74a984844818e69e28c6f4b85d2",
-    "data/asia-hk-constituents.json": "b5877a9f0a806220fae6cc8e77d49b8d868d608341a2f6f6445e927f330069e8",
+    "index.html": "22e0b2b8a0e9c8ff75e10f445dd954ed6e2ebd3c6f6796b9fee7a8d2279a8818",
+    "data/dashboard-data.js": "d02c1ee9a3c694b43129d8b7b670981fe32c6871754da43f921b5cce2707b2e7",
+    "data/taiwan-collection-status.json": "98c68299b879dbeabc3f4c6355c451e6159f1ec4a93eb118368afc70fd78b553",
+    "data/asia-hk-constituents.json": "09f5bb34dba264fdcacdbf6d7ecf0d6a52369e8088796ee2137c7c92e6dc45d5",
     "data/asia-hk-metadata.json": "ff547386b36aef9640b9a9795cdf93048ab8acaaabd254a1faa3daf240cd1768",
-    "data/asia-hk-screening.json": "34d53ca5b15af5eb1870830ee32a5112818f8945b8926a52aa3bb2f919a8df15",
+    "data/asia-hk-screening.json": "d4fed9e97af4ea4b403d87c7cd5a50246cc58d70e1f51b17af603d97dc17413b",
     "data/asia-cn-constituents.json": "7a054bbd9e1a9b914d185a960d3b3f7294143e70b892f2d19e057f4a49410851",
     "data/asia-cn-metadata.json": "980232704abedb72c0264e5d546784e49f3b7abb6e8db005cd2b64ec13ee7bbe",
-    "data/asia-cn-screening.json": "dcf5e123faa09f0b424e473c4634d9cc8e1e14bd177ce1ad857fc7f7ef25723b"
+    "data/asia-cn-screening.json": "f40880a19f4b9b588bd986e55bec8fbbb9da87005419716413545233245aee06"
   },
   "pipelineHashes": {
     "requirements.txt": "b831164bb781ec61e703d79f0e6eb07945cf62870e333e796074d5d026285b75",
@@ -88,10 +88,9 @@
   "runId": "50513675480",
   "collection": {
     "failurePolicy": "retain-and-publish",
-    "failureCount": 2,
+    "failureCount": 1,
     "failures": {
-      "cn:301611.SZ": "No current source for 301611.SZ: Tencent: temporarily paused after repeated failures; recovery probe after cooldown; Tencent Mirror: temporarily paused after repeated failures; recovery probe after cooldown; Eastmoney Equity: temporarily paused after repeated failures; recovery probe after cooldown; Yahoo Finance: Incomplete/stale history: expected 2026-12-18, received 2026-12-10 (561 sessions)",
-      "tw:8021": "HTTPSConnectionPool(host='emops.twse.com.tw', port=443): Max retries exceeded with url: /server-java/t146sb05_e?step=0&co_id=8021 (Caused by NameResolutionError(\"HTTPSConnection(host='emops.twse.com.tw', port=443): Failed to resolve 'emops.twse.com.tw' ([Errno -2] Name or service not known)\"))"
+      "cn:301611.SZ": "No current source for 301611.SZ: Tencent: HTTP Error 501: ; Tencent Mirror: HTTP Error 501: ; Eastmoney Equity: Failed to perform, curl: (56) Connection closed abruptly. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.; Yahoo Finance: Incomplete/stale history: expected 2026-12-18, received 2026-12-10 (561 sessions)"
     },
     "retry": "next-refresh-cycle"
   }
