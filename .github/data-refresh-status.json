@@ -1,8 +1,8 @@
 {
   "schemaVersion": 4,
-  "kstDate": "2026-12-27",
-  "refreshDate": "2026-12-26",
-  "completedAt": "2026-12-27T02:47:32.005430+09:00",
+  "kstDate": "2026-12-28",
+  "refreshDate": "2026-12-27",
+  "completedAt": "2026-12-28T03:07:06.228328+09:00",
   "marketSessions": {
     "hk": "2026-12-24",
     "cn": "2026-12-25"
@@ -54,15 +54,15 @@
     "Grand Process Tech": "26/11"
   },
   "dataHashes": {
-    "index.html": "84680c42d3d89bba8d86c8bbdca851493f7c5b0d9f799a634afb0e91528ddc0e",
+    "index.html": "f3c3c4a0fb55ad6a1aa7f3a5b226b161334227f0e9803f2fc5ce3cec2149d9a9",
     "data/dashboard-data.js": "d02c1ee9a3c694b43129d8b7b670981fe32c6871754da43f921b5cce2707b2e7",
-    "data/taiwan-collection-status.json": "792027c5c2d45e9082188fa395d934b5945aa98c582d327ef8aa4c21df2a9ec2",
-    "data/asia-hk-constituents.json": "acd23808dd5ea554019ba9bce89f2c1036ca84bdb188a5132202142967cc55f7",
+    "data/taiwan-collection-status.json": "6f48cd041fa062d926e4ac2967d26e1a1ff51c48c5cf45f177b5a1b4dda8282b",
+    "data/asia-hk-constituents.json": "3c8f168fd912030fec3d5ed1d3126f483e1b33d99015d956002e916592a9a68e",
     "data/asia-hk-metadata.json": "746a4fa65b08de5e13a1aabe07470bab559580f0ff1b74cf6efd1d2975fa05ff",
-    "data/asia-hk-screening.json": "922d30ddae322bf62cff45d60d179926dd7af957f79cb349c3f238408ef990b6",
+    "data/asia-hk-screening.json": "7c434af91ed0674930a4de128e2d1468a7e2be543c135ba83b056feae6e65224",
     "data/asia-cn-constituents.json": "d7b34357a6c0ad19a96b995fc1ddbd4e4203a36ca851f549ac3855a7d56ae70a",
     "data/asia-cn-metadata.json": "622c5af854d945410b5ae0ffe03edbfaf03eac9d1ca425ff5ea79effabe734be",
-    "data/asia-cn-screening.json": "414ee29a010c9ed4dbd8eac58da6943df7e046afe5e1372053ef68ef902ee33d"
+    "data/asia-cn-screening.json": "070880342ce221c1c066a50623c15faf5be8b6e71de0e8656758009a70de4d66"
   },
   "pipelineHashes": {
     "requirements.txt": "b831164bb781ec61e703d79f0e6eb07945cf62870e333e796074d5d026285b75",
@@ -85,7 +85,7 @@
     "scripts/validate_asia_screening.py": "b30ec9d5e41397370036c1b7381e931cc211a0ccc37c399bb9eba21dcf378f33",
     "scripts/validate_migration.py": "f17a2d49d7620a4be291fa31d8c42b07ca438f01d0e1a6298810cc894dcd1966"
   },
-  "runId": "51983500624",
+  "runId": "52148593154",
   "collection": {
     "failurePolicy": "retain-and-publish",
     "failureCount": 0,
