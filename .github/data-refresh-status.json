@@ -1,11 +1,11 @@
 {
   "schemaVersion": 4,
-  "kstDate": "2026-12-28",
-  "refreshDate": "2026-12-27",
-  "completedAt": "2026-12-28T03:07:06.228328+09:00",
+  "kstDate": "2026-12-29",
+  "refreshDate": "2026-12-28",
+  "completedAt": "2026-12-29T07:26:02.055368+09:00",
   "marketSessions": {
-    "hk": "2026-12-24",
-    "cn": "2026-12-25"
+    "hk": "2026-12-28",
+    "cn": "2026-12-28"
   },
   "taiwanRevenueMonths": {
     "TSMC": "26/11",
@@ -54,15 +54,15 @@
     "Grand Process Tech": "26/11"
   },
   "dataHashes": {
-    "index.html": "f3c3c4a0fb55ad6a1aa7f3a5b226b161334227f0e9803f2fc5ce3cec2149d9a9",
+    "index.html": "f59a0eccf70b0333ea4a228ede07a1a8fb493b6b61694fd7e582dbce5338a233",
     "data/dashboard-data.js": "d02c1ee9a3c694b43129d8b7b670981fe32c6871754da43f921b5cce2707b2e7",
-    "data/taiwan-collection-status.json": "6f48cd041fa062d926e4ac2967d26e1a1ff51c48c5cf45f177b5a1b4dda8282b",
-    "data/asia-hk-constituents.json": "3c8f168fd912030fec3d5ed1d3126f483e1b33d99015d956002e916592a9a68e",
-    "data/asia-hk-metadata.json": "746a4fa65b08de5e13a1aabe07470bab559580f0ff1b74cf6efd1d2975fa05ff",
-    "data/asia-hk-screening.json": "7c434af91ed0674930a4de128e2d1468a7e2be543c135ba83b056feae6e65224",
-    "data/asia-cn-constituents.json": "d7b34357a6c0ad19a96b995fc1ddbd4e4203a36ca851f549ac3855a7d56ae70a",
-    "data/asia-cn-metadata.json": "622c5af854d945410b5ae0ffe03edbfaf03eac9d1ca425ff5ea79effabe734be",
-    "data/asia-cn-screening.json": "070880342ce221c1c066a50623c15faf5be8b6e71de0e8656758009a70de4d66"
+    "data/taiwan-collection-status.json": "341efa3b8c829ef9d786ea1faf7cdd3f7667dd799f8e7bbc670dadd5e4daa58f",
+    "data/asia-hk-constituents.json": "af440402eba2f01d4f098cbc2758289078b337439a809393d1cda6d4685457a0",
+    "data/asia-hk-metadata.json": "9dff230f1f18c9f9041f102c51fdf544a5bff913ad3f57320ab10e366e9a6f96",
+    "data/asia-hk-screening.json": "2103ffbe5ffd1e7da6bd081f64aa1309e4272a0637b06d190d77df22d211c52b",
+    "data/asia-cn-constituents.json": "f064137d6cc5a6e0845adeaac7f7bdf8f61e522727cd1d171c78fc51f289762b",
+    "data/asia-cn-metadata.json": "ab732c6a7287c28a3b3419f31b13901b8ffa40332b95512050f3035d1392a141",
+    "data/asia-cn-screening.json": "d82f7337c4d66b3a898b00d8aa8293f116ebf6ca9a232f343875bd2e95f27f2f"
   },
   "pipelineHashes": {
     "requirements.txt": "b831164bb781ec61e703d79f0e6eb07945cf62870e333e796074d5d026285b75",
@@ -85,7 +85,7 @@
     "scripts/validate_asia_screening.py": "b30ec9d5e41397370036c1b7381e931cc211a0ccc37c399bb9eba21dcf378f33",
     "scripts/validate_migration.py": "f17a2d49d7620a4be291fa31d8c42b07ca438f01d0e1a6298810cc894dcd1966"
   },
-  "runId": "52148593154",
+  "runId": "52397234195",
   "collection": {
     "failurePolicy": "retain-and-publish",
     "failureCount": 0,
