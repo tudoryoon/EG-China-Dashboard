@@ -48,6 +48,13 @@ def validate_region(data, region, members):
             assert row.get("dataStatus") != "stale" and not row.get("collectionError"), ticker
             assert row["asOfDate"] == rs["updatedAt"], (ticker, row["asOfDate"], rs["updatedAt"])
             assert history["price"][-1] is not None, ticker
+            if region == "hk" and row["assetType"] == "Equity":
+                closes = history["price"]
+                # A genuine prior-session gap has no daily return. Never
+                # bridge a suspension or drop a calculable 1D silently.
+                expected_1d = (round((closes[-1] / closes[-2] - 1) * 100, 2)
+                               if len(closes) >= 2 and closes[-2] is not None else None)
+                assert row["returns"]["1d"] == expected_1d, (ticker, "1D", expected_1d)
         if row["assetType"] in ("ETF", "Index"):
             assert row["rsBasis"] == "equity-reference-percentile"
             source = row["priceSource"]

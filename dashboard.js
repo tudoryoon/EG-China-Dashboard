@@ -13065,12 +13065,12 @@ function createMarketRsChart(canvas, row) {
               if (!context.dataset.isDailyReturn) {
                 return "#f8fafc";
               }
-              const changePct = Number(context.dataset.dailyReturns?.[context.dataIndex]);
+              const changePct = context.dataset.dailyReturns?.[context.dataIndex];
               return changePct > 0 ? "#34d399" : changePct < 0 ? "#fb7185" : "#cbd5e1";
             },
             label: (context) => {
               if (context.dataset.isDailyReturn) {
-                const changePct = Number(context.dataset.dailyReturns?.[context.dataIndex]);
+                const changePct = context.dataset.dailyReturns?.[context.dataIndex];
                 if (!Number.isFinite(changePct)) {
                   return null;
                 }

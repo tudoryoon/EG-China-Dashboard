@@ -131,7 +131,7 @@ class PartialSnapshotValidationTests(unittest.TestCase):
                      'trend': {'updatedAt': '2026-09-14', 'historyDates': ['2026-09-11', '2026-09-14'], 'rows': {'all': []}, 'histories': {'all': {}}}}
         for member in self.members:
             ticker = member['ticker']
-            self.data['rs']['rows'].append({'ticker': ticker, 'asOfDate': '2026-09-14', 'assetType': 'Equity', 'currency': 'HKD', 'rsRatingAll': 50, 'historySessions': 2})
+            self.data['rs']['rows'].append({'ticker': ticker, 'asOfDate': '2026-09-14', 'assetType': 'Equity', 'currency': 'HKD', 'rsRatingAll': 50, 'historySessions': 2, 'returns': {'1d': 0}})
             self.data['rs']['histories'][ticker] = {key: [10, 10] for key in ['price', 'open', 'high', 'low', 'volume', 'rsRatingAll']}
             self.data['trend']['rows']['all'].append({'ticker': ticker, 'asOfDate': '2026-09-14', 'score': 4})
             self.data['trend']['histories']['all'][ticker] = {'score': [4, 4], 'rank': [1, 1]}
@@ -146,6 +146,16 @@ class PartialSnapshotValidationTests(unittest.TestCase):
         for histories in [self.data['rs']['histories'], self.data['trend']['histories']['all']]:
             for values in histories[ticker].values():
                 values[-1] = None
+
+    def test_daily_return_distinguishes_an_unchanged_price_from_a_missing_session(self):
+        self.data['rs']['rows'][0]['returns']['1d'] = None
+        with self.assertRaisesRegex(AssertionError, '1D'):
+            validate_region(self.data, 'hk', self.members)
+        self.data['rs']['histories']['0001.HK']['price'][0] = None
+        validate_region(self.data, 'hk', self.members)
+        self.data['rs']['rows'][0]['returns']['1d'] = 0
+        with self.assertRaisesRegex(AssertionError, '1D'):
+            validate_region(self.data, 'hk', self.members)
 
     def test_one_hundred_retained_rows_keep_real_dates_and_empty_new_sessions(self):
         for i in range(100):

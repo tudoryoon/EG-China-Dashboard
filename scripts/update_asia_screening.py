@@ -35,7 +35,8 @@ from official_china_latest import SUPPORTED as OFFICIAL_CHINA_FALLBACKS, latest_
 from official_hk_etf import HKEXDaily, HK_ETFS
 from refresh_all_data import expected_session
 import validated_price_cache as price_cache
-from regional_failure_retention import preserve_published_trend, require_collection_coverage, retain_failed_securities
+from regional_failure_retention import (preserve_published_trend, require_collection_coverage,
+                                        restore_hk_sessions, retain_failed_securities)
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / ".asia-screening-cache"
@@ -415,6 +416,8 @@ def chart(symbol, full=False, require_session=None):
     if not records:
         raise ValueError(f"No completed history: {symbol}")
     meta = result["meta"]
+    if symbol.endswith(".HK") and (meta.get("symbol") != symbol or meta.get("currency") != "HKD"):
+        raise ValueError(f"Wrong Yahoo HK equity identity or currency: {symbol}")
     payload = {"records": sorted(records.values(), key=lambda r: r["date"]), "name": meta.get("longName") or meta.get("shortName") or symbol}
     payload["priceSource"] = {"provider": "Yahoo Finance", "symbol": symbol}
     # A stale fallback must not replace an otherwise verified local history.
@@ -578,6 +581,7 @@ def run(region, full=False, recalculate=False):
     info_path = ROOT / "data" / f"asia-{region}-metadata.json"
     infos = json.loads(info_path.read_text(encoding="utf8")) if info_path.exists() else {}
     hkex = HKEXDaily(previous.get("rs", {}), get) if region == "hk" else None
+    sessions = dates.strftime("%Y-%m-%d").tolist()
 
     def fetch(member):
         symbol = member["ticker"]
@@ -622,14 +626,17 @@ def run(region, full=False, recalculate=False):
                 info = {"name": data["name"], "marketCapLocal": None}
         if symbol in ETF_NAMES:
             info = {**info, "name": ETF_NAMES[symbol]}
-        frame = pd.DataFrame(data["records"])
+        scoring = data
+        if region == "hk" and member["assetType"] == "Equity":
+            scoring = restore_hk_sessions(symbol, data, previous.get("rs", {}), sessions)
+        frame = pd.DataFrame(scoring["records"])
         frame.index = pd.to_datetime(frame.pop("date"))
         frame = frame.reindex(dates)
         if frame["close"].empty or pd.isna(frame["close"].iloc[-1]) or pd.isna(frame["adjClose"].iloc[-1]):
             raise ValueError(f"Quote has no price on benchmark session: {symbol}; retry needed")
         if not recalculate and verified is None:
             write_json(cache_path, price_cache.mark(data, expected))
-        return symbol, frame, info, data.get("priceSource", {"provider": "Yahoo Finance"})
+        return symbol, frame, info, scoring.get("priceSource", {"provider": "Yahoo Finance"})
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         # Retry retained securities before a transient provider outage can
@@ -677,7 +684,11 @@ def run(region, full=False, recalculate=False):
         atr_pct = rs.compute_atr_pct_series(frame.high, frame.low, frame.close)
         atr = rs.compute_atr_series(frame.high, frame.low, frame.close)
         row = {**member, "name": infos.get(symbol, {}).get("name") or member["name"], "price": round(price, 4), "currency": meta["currency"], "marketCap": round(cap / fx) if cap else None, "marketCapLocal": cap, "asOfDate": last.date().isoformat(), "rsRatingAll": None if pd.isna(rating.loc[last]) else int(rating.loc[last]), "memberships": {}, "returns": {}, "rsPeriods": {}, "atr21Pct": rs.compute_atr_pct(frame.high, frame.low, frame.close), "extension": rs.compute_extension_metrics(frame.close, atr, atr_pct), "distanceTo52wHighPct": rs.compute_52w_gap(frame.adjClose.dropna()), "historySessions": len(valid), "provisional": len(valid) < 252}
-        row["returns"]["1d"] = rs.compute_return(frame["rawClose"] if symbol in ETFS else frame.close, 1)
+        daily = frame["rawClose"] if symbol in ETFS else frame.close
+        if region == "hk" and member["assetType"] == "Equity":
+            # Use the exact chart closes, including for Yahoo float32 quotes.
+            daily = pd.Series(h["price"][-2:], dtype="float64")
+        row["returns"]["1d"] = rs.compute_return(daily, 1)
         row["priceSource"] = price_sources[symbol]
         row["rsBasis"] = "equity-reference-percentile" if symbol in ETFS | INDEXES else "regional-equity-percentile"
         for key in periods:
@@ -702,6 +713,11 @@ def run(region, full=False, recalculate=False):
     assert len(trows) == len(rows), "Trend and RS coverage differ"
     preserve_published_trend(output, previous)
     retain_failed_securities(output, previous, members)
+    if region == "hk" and len(sessions) >= 2:
+        gaps = [r["ticker"] for r in rows if not r.get("dataStatus") and r["returns"]["1d"] is None]
+        if gaps:
+            print(f"::warning::HK 1D unavailable for {sessions[-2]} to {sessions[-1]}: {', '.join(gaps)}",
+                  flush=True)
     assert len(output["trend"]["rows"]["all"]) == len(output["rs"]["rows"]), "Retained trend and RS coverage differ"
     write_json(path, output)
     assert path.stat().st_size < 24 * 1024 * 1024, "Pages asset size limit"

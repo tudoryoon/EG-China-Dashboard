@@ -23,6 +23,64 @@ def _finite(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
+def restore_hk_sessions(symbol, payload, previous_rs, sessions):
+    """Recover isolated traded HK sessions lost when an equity source changes.
+
+    Never source today's bar here. A positive-volume observation from the
+    exact published date is necessary, even on an exchange half-day.
+    """
+    source = payload.get("priceSource", {})
+    if (not symbol.endswith(".HK") or source.get("provider") != "Yahoo Finance"
+            or source.get("symbol") != symbol or len(sessions) < 3
+            or not isinstance(previous_rs, dict) or not isinstance(previous_rs.get("histories"), dict)):
+        return payload
+    dates = previous_rs.get("historyDates", [])
+    history = previous_rs["histories"].get(symbol)
+    if (not isinstance(dates, list) or not dates or not all(isinstance(day, str) for day in dates)
+            or dates != sorted(set(dates)) or dates[-1] != previous_rs.get("updatedAt")
+            or dates[-1] > sessions[-1] or not isinstance(history, dict)):
+        return payload
+    fields = {"open": "open", "high": "high", "low": "low", "close": "price", "volume": "volume"}
+    if any(not isinstance(history.get(k), list) or len(history[k]) != len(dates) for k in fields.values()):
+        return payload
+    records = {r["date"]: r for r in payload["records"]}
+    if sessions[-1] not in records or len(records) != len(payload["records"]):
+        return payload
+    published = {day: i for i, day in enumerate(dates)}
+    restored = []
+    for j in range(1, len(sessions) - 1):
+        day = sessions[j]
+        if day in records or day not in published:
+            continue
+        i = published[day]
+        bar = {key: history[field][i] for key, field in fields.items()}
+        if (not all(_finite(v) and v > 0 for v in bar.values())
+                or not bar["low"] <= bar["close"] <= bar["high"]
+                or not bar["low"] <= bar["open"] <= bar["high"]):
+            continue
+        before, after = records.get(sessions[j - 1]), records.get(sessions[j + 1])
+        # Require an independently traded anchor and the same price scale on
+        # both sides. Do not cross a suspension, split or adjustment change.
+        if (not before or not after or not i or dates[i - 1] != sessions[j - 1]
+                or not all(_finite(r.get(k)) and r[k] > 0 for r in (before, after)
+                           for k in ("close", "adjClose", "volume"))
+                or round(before["close"], 4) != history["price"][i - 1]
+                or before["volume"] != history["volume"][i - 1]):
+            continue
+        left = before["adjClose"] / before["close"]
+        right = after["adjClose"] / after["close"]
+        if not math.isclose(left, right, rel_tol=1e-6) or not math.isfinite(bar["close"] * right):
+            continue
+        restored.append({**bar, "date": day, "adjClose": bar["close"] * right})
+    if not restored:
+        return payload
+    # Keep the provider cache separate so a later dividend or split always
+    # uses the freshly fetched adjustment basis, including on a retry.
+    return {**payload, "records": sorted([*payload["records"], *restored], key=lambda r: r["date"]),
+            "priceSource": {**source, "restoredSessions": [r["date"] for r in restored],
+                            "restoredBasis": "Published HKD OHLCV with matching adjacent adjustment factors"}}
+
+
 def preserve_published_trend(output, previous):
     """Keep dated scores lost to rolling-window warm-up or the end of provisional scoring."""
     trend = output["trend"]

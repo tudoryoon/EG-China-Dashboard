@@ -54,12 +54,12 @@
     "Grand Process Tech": "26/11"
   },
   "dataHashes": {
-    "index.html": "f59a0eccf70b0333ea4a228ede07a1a8fb493b6b61694fd7e582dbce5338a233",
+    "index.html": "a6dd8d94291bc0f2c29fedca63b602de515a6ba0c24c97601da8ff7cf3dd1da4",
     "data/dashboard-data.js": "d02c1ee9a3c694b43129d8b7b670981fe32c6871754da43f921b5cce2707b2e7",
     "data/taiwan-collection-status.json": "341efa3b8c829ef9d786ea1faf7cdd3f7667dd799f8e7bbc670dadd5e4daa58f",
     "data/asia-hk-constituents.json": "af440402eba2f01d4f098cbc2758289078b337439a809393d1cda6d4685457a0",
     "data/asia-hk-metadata.json": "9dff230f1f18c9f9041f102c51fdf544a5bff913ad3f57320ab10e366e9a6f96",
-    "data/asia-hk-screening.json": "2103ffbe5ffd1e7da6bd081f64aa1309e4272a0637b06d190d77df22d211c52b",
+    "data/asia-hk-screening.json": "a29cbb6adab9e3b9144cc859493392eaf98aef7e49029663865de59fcec69d43",
     "data/asia-cn-constituents.json": "f064137d6cc5a6e0845adeaac7f7bdf8f61e522727cd1d171c78fc51f289762b",
     "data/asia-cn-metadata.json": "ab732c6a7287c28a3b3419f31b13901b8ffa40332b95512050f3035d1392a141",
     "data/asia-cn-screening.json": "d82f7337c4d66b3a898b00d8aa8293f116ebf6ca9a232f343875bd2e95f27f2f"
@@ -70,7 +70,7 @@
     "scripts/bump_data_cache_versions.py": "b2486cc132071e593fa8c8c328816a1c2d269641596bf930782e1ba69cc4c38e",
     "scripts/repair_published_failures.py": "bee1e5a3abdf11cf933565c5e6ca9df4c39b26adea6f4c38fbe947be13ad15b3",
     "scripts/collection_policy.py": "c566f346834da2d915f60865bbbe47cf82952239f387ab53369f5e7c1292cc47",
-    "scripts/regional_failure_retention.py": "2eec6d98b1109d2d0da1d79bee25eab06c0fa60d41526dd36360d073f664e2f7",
+    "scripts/regional_failure_retention.py": "7a6ab86c343c0089bd1a8dcef7777e18cd6710921eeb7b5ab49b5690b762262c",
     "scripts/corporate_actions.py": "dd85e13415eb76c0f27666159d2e458d9ebbbd89117479a69e96b1f613bb2445",
     "scripts/validated_price_cache.py": "11af1ad37097adb479cd7ceb5adda8b1f92c6a821af8a50c6b10c2701efcc3ed",
     "scripts/hsci_constituents.py": "180109eed7765605dfb01cd4dc4d2737f69ff05c6564051671d3dbf07423e402",
@@ -78,11 +78,11 @@
     "scripts/market_price_sources.py": "0ed962c75c92bcd23cdf5cdf71c5b393044c089dcf709fcb7a925db7ce697651",
     "scripts/official_china_latest.py": "cdf05e2df6e7dd3f4f65e08548d11fdda5b1aab3f5cea3103b8b0cb385923a69",
     "scripts/official_hk_etf.py": "20b091723840d9f940c086ef5f812a283200a6a8c6e9f7479f16d7097364fb41",
-    "scripts/update_asia_screening.py": "7efe27a4ced0b1c3715b68cc120ab808c40bc0665ae451b9b39505fea344d3b0",
+    "scripts/update_asia_screening.py": "f0d10f582732e9eaccb2da0f6e5b55e56421f4284c83cd3219f06319b654ee4a",
     "scripts/update_market_rs.py": "cbce41358d78b0859332e5b8a50250a3f2682d1846f7d2296b50722c990ddd6c",
     "scripts/update_market_trend_score.py": "50e79cc9dd04aded4ac690e0d9df2c272b4276e2031dbc1d8adc46bfa868a7c3",
     "scripts/update_taiwan_revenue.py": "e9a3ba0b0f214b125f42bc8be5863a6e1290c8cf4f73fe413c293bf3b4250750",
-    "scripts/validate_asia_screening.py": "b30ec9d5e41397370036c1b7381e931cc211a0ccc37c399bb9eba21dcf378f33",
+    "scripts/validate_asia_screening.py": "ff11777ef74a0bb9fe260ae58d13f6f60787c5a853717269e41abcfe39839acb",
     "scripts/validate_migration.py": "f17a2d49d7620a4be291fa31d8c42b07ca438f01d0e1a6298810cc894dcd1966"
   },
   "runId": "52397234195",
@@ -91,5 +91,15 @@
     "failureCount": 0,
     "failures": {},
     "retry": "next-refresh-cycle"
+  },
+  "hkDailyReturnRepair": {
+    "repairedAt": "2026-12-29T09:29:06.614267+09:00",
+    "sessions": [
+      "2026-12-24",
+      "2026-12-28"
+    ],
+    "restored": 88,
+    "verified": 586,
+    "source": "HKEX Daily Quotations 2026-12-24 and 2026-12-28"
   }
 }
