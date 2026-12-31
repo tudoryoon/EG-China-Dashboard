@@ -10970,7 +10970,10 @@ window.dashboardCompanies = [
           ]
         }
       ]
-    }
+    },
+    "dataStatus": "stale",
+    "collectionError": "HTTPSConnectionPool(host='emops.twse.com.tw', port=443): Max retries exceeded with url: /server-java/t146sb05_e?step=0&co_id=3017 (Caused by NewConnectionError(\"HTTPSConnection(host='emops.twse.com.tw', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))",
+    "sourceCheckedAt": "2027-01-01T04:51:18.747157+09:00"
   },
   {
     "name": "Auras Technology",

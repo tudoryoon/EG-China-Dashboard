@@ -1,9 +1,13 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-31T07:27:40.121138+09:00",
-  "scope": "local:local-20261231-0718-regional",
-  "failures": {},
-  "retained": [],
+  "checkedAt": "2027-01-01T04:51:18.747157+09:00",
+  "scope": "github:53027494550:1",
+  "failures": {
+    "3017": "HTTPSConnectionPool(host='emops.twse.com.tw', port=443): Max retries exceeded with url: /server-java/t146sb05_e?step=0&co_id=3017 (Caused by NewConnectionError(\"HTTPSConnection(host='emops.twse.com.tw', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))"
+  },
+  "retained": [
+    "3017"
+  ],
   "successful": [
     "1815",
     "2059",
@@ -23,7 +27,6 @@
     "2449",
     "2451",
     "2455",
-    "3017",
     "3037",
     "3081",
     "3105",
